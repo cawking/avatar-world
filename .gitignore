@@ -35,3 +35,4 @@ coverage/
 public/sw.js
 public/workbox-*.js
 public/registerSW.js
+node_modules
