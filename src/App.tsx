@@ -2,8 +2,9 @@ import { useState } from "react";
 import { CharacterEditor } from "./components/CharacterEditor";
 import { CharacterPicker } from "./components/CharacterPicker";
 import { Onboarding } from "./components/Onboarding";
+import { type SceneId } from "./lib/assets";
 import { useSettingsStore } from "./stores/settingsStore";
-import { RoomScene } from "./worlds/home/RoomScene";
+import { SceneRoom } from "./worlds/SceneRoom";
 
 export type Screen =
   | { name: "picker" }
@@ -12,6 +13,7 @@ export type Screen =
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>({ name: "picker" });
+  const [sceneId, setSceneId] = useState<SceneId>("home");
   const onboardingDone = useSettingsStore((s) => s.onboardingDone);
   const setOnboardingDone = useSettingsStore((s) => s.setOnboardingDone);
 
@@ -22,7 +24,13 @@ export default function App() {
       {screen.name === "editor" && (
         <CharacterEditor characterId={screen.characterId} onNavigate={setScreen} />
       )}
-      {screen.name === "room" && <RoomScene onNavigate={setScreen} />}
+      {screen.name === "room" && (
+        <SceneRoom
+          sceneId={sceneId}
+          onNavigate={setScreen}
+          onSceneChange={setSceneId}
+        />
+      )}
     </>
   );
 }
