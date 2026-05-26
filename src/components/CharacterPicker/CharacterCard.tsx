@@ -25,7 +25,15 @@ export function CharacterCard({ character, onTap }: Props) {
         minHeight: 200,
       }}
     >
-      {base && <img src={base.src} width={100} height={150} alt="" />}
+      {base && (
+        <img
+          src={base.src}
+          width={120}
+          height={120}
+          style={{ filter: `hue-rotate(${character.hue}deg)` }}
+          alt=""
+        />
+      )}
       <div style={{ fontSize: 22, fontWeight: 600, color: "#5C3D1E" }}>
         {character.name}
       </div>

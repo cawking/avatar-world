@@ -2,24 +2,11 @@ import { useEffect, useRef } from "react";
 import Konva from "konva";
 import { Group, Image as KImage } from "react-konva";
 import useImage from "use-image";
-import {
-  BOTTOM,
-  CHARACTER_BASES,
-  HAIR,
-  HANBOK,
-  SHOES,
-  TOP,
-} from "../../lib/assets";
+import { CHARACTER_BASES } from "../../lib/assets";
 import { useCharactersStore } from "../../stores/charactersStore";
 
-const lookup = { hair: HAIR, top: TOP, bottom: BOTTOM, shoes: SHOES, hanbok: HANBOK };
-
-function OutfitLayer({ slot, itemId }: { slot: keyof typeof lookup; itemId: string | null }) {
-  const item = itemId ? lookup[slot].find((x) => x.id === itemId) : undefined;
-  const [img] = useImage(item?.src ?? "");
-  if (!img) return null;
-  return <KImage image={img} width={100} height={200} />;
-}
+// DiceBear avataaars are square. Room-scale character size.
+const CHAR_SIZE = 140;
 
 interface Props {
   characterId: string;
@@ -38,7 +25,7 @@ export function CharacterKonva({ characterId, maxX, maxY }: Props) {
 
   // Apply Konva HSL filter so hue customization shows in room scene too.
   // node.cache() rasterizes the group; filters operate on cached pixels.
-  // Re-cache when base/outfit images load or hue changes.
+  // Re-cache when base image loads or hue changes.
   useEffect(() => {
     const node = groupRef.current;
     if (!node || !baseImg) return;
@@ -46,7 +33,7 @@ export function CharacterKonva({ characterId, maxX, maxY }: Props) {
     node.filters([Konva.Filters.HSL]);
     node.hue(character?.hue ?? 0);
     node.getLayer()?.batchDraw();
-  }, [baseImg, character?.hue, character?.outfit]);
+  }, [baseImg, character?.hue]);
 
   if (!character || !base) return null;
 
@@ -62,10 +49,7 @@ export function CharacterKonva({ characterId, maxX, maxY }: Props) {
       })}
       onDragEnd={(e) => setPosition(characterId, e.target.x(), e.target.y())}
     >
-      {baseImg && <KImage image={baseImg} width={100} height={200} />}
-      {(["hanbok", "bottom", "top", "shoes", "hair"] as const).map((slot) => (
-        <OutfitLayer key={slot} slot={slot} itemId={character.outfit[slot]} />
-      ))}
+      {baseImg && <KImage image={baseImg} width={CHAR_SIZE} height={CHAR_SIZE} />}
     </Group>
   );
 }

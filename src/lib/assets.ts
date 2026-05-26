@@ -4,10 +4,14 @@ const BASE = import.meta.env.BASE_URL;
 const asset = (p: string) => `${BASE}${p.replace(/^\//, "")}`;
 
 export const CHARACTER_BASES = [
-  { id: 1, src: asset("assets/characters/base-1.png"), label: "친구 1" },
-  { id: 2, src: asset("assets/characters/base-2.png"), label: "친구 2" },
-  { id: 3, src: asset("assets/characters/base-3.png"), label: "친구 3" },
-  { id: 4, src: asset("assets/characters/base-4.png"), label: "친구 4" },
+  { id: 1, src: asset("assets/characters/base-1.svg"), label: "여자아이" },
+  { id: 2, src: asset("assets/characters/base-2.svg"), label: "남자아이" },
+  { id: 3, src: asset("assets/characters/base-3.svg"), label: "엄마" },
+  { id: 4, src: asset("assets/characters/base-4.svg"), label: "아빠" },
+  { id: 5, src: asset("assets/characters/base-5.svg"), label: "할머니" },
+  { id: 6, src: asset("assets/characters/base-6.svg"), label: "동생" },
+  { id: 7, src: asset("assets/characters/base-7.svg"), label: "친구 1" },
+  { id: 8, src: asset("assets/characters/base-8.svg"), label: "친구 2" },
 ] as const;
 
 export interface ClothesItem {
